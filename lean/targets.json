@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-163427-C0D9-SongQuestion1CompleteNormalizedTransferTimeSets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Which finite sets $\\Lambda\\subseteq\\mathbb{R}/\\mathbb{Z}$ containing zero occur as the complete normalized transfer-time sets at nonstationary periodic vertices of connected mixed graphs?\n\nTheorem 1.1 gives the classification. Such a set occurs if and only if\n$$\\cos\\bigl(2\\pi(x-y)\\bigr)\\in\\mathbb{Q}\\qquad\\text{for all }x,y\\in\\Lambda,$$\nwhere the cosine is evaluated using real representatives of $x$ and $y$.",
+          "title": "Classification of complete normalized transfer-time sets in connected mixed graphs (Song’s Question 1)",
+          "value": "The classification reduces existence for an entire transfer-time set to pairwise cosine tests, including sets containing irrational residues."
+        },
+        "zh": {
+          "statement": "哪些包含零的有限集合 $\\Lambda\\subseteq\\mathbb{R}/\\mathbb{Z}$ 能在连通混合图的非平稳周期顶点处实现为完整归一化转移时间集合？\n\n定理 1.1 给出分类。这样的集合能够实现，当且仅当\n$$\\cos\\bigl(2\\pi(x-y)\\bigr)\\in\\mathbb{Q}\\qquad(x,y\\in\\Lambda),$$\n其中余弦按 $x$ 和 $y$ 的任意实数代表元计算。",
+          "title": "连通混合图的完整归一化转移时间集合分类（Song 问题 1）",
+          "value": "该分类把完整转移时间集合的可实现性化为逐对余弦的有理性判据，也适用于含无理剩余类的集合。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xingkun Song"
+        ],
+        "locator": "§1, Question 1. Theorem 1.1 (i)–(iv) answers it, with proof in §5.3. See §2 and Lemma 2.2 for the normalization.",
+        "path": "README.md",
+        "prior_credit": "Xingkun Song posed Question 1 and proved the complete classification in Theorem 1.1. In §5.3, Lemma 3.2 gives the arithmetic necessity through (iii). The construction and Theorem 4.2 give connected unweighted oriented realizations with return phase $+1$. The amplitude bound excludes every unselected destination and the common time scaling preserves all normalized residues.",
+        "revision": "0529cb9ea1755d116de2c94632a796ab93e6a450",
+        "sha256": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421"
+      },
+      "state": "preparing",
+      "target_digest": "dd58dcd83884f1e96f2733f9acf376c3e6e9defc370920228e4226389b19e49c"
+    }
+  }
 }
