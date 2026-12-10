@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty set fails the zero condition. The singleton containing zero remains an eligible input.",
+      "clause": "input-domain",
+      "conclusion": "For each such input the target asks for an exact existence classification by an equivalence.",
+      "definitions": "AddCircle with real period one identifies two real values precisely when their difference is an integer.",
+      "dependencies": "The ambient real circle comes from the period-one AddCircle abbreviation in the frozen Lean source.",
+      "hypotheses": "Finiteness and zero membership are assumptions on the input set, as in Question 1 and Theorem 1.1.",
+      "nonvacuity": "The singleton satisfies the pairwise test, and the construction in Section 5.3 covers the single prescribed point.",
+      "quantifiers": "Every set of elements of AddCircle of period one is quantified over, subject to finiteness and membership of zero.",
+      "scope_and_credit": "Song’s Question 1 and Theorem 1.1 quantify over this same class of inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex in Fin n excludes an empty witness. A single vertex cannot meet the two-eigenvalue support condition.",
+      "clause": "mixed-graph",
+      "conclusion": "The connected witness condition uses the SimpleGraph obtained by forgetting the direction of all arcs.",
+      "definitions": "Hermitian symmetry makes the two off-diagonal entries conjugates. The entries therefore encode an edge, one oriented arc, or a missing connection.",
+      "dependencies": "The support graph declares adjacency when either ordered entry is nonzero and uses the zero diagonal to rule out loops.",
+      "hypotheses": "The diagonal vanishes and every nonzero entry has unit modulus with one of the permitted gains, giving simple unweighted adjacency.",
+      "nonvacuity": "The connected unweighted oriented witnesses in Section 5.3 provide instances of this mixed-graph model.",
+      "quantifiers": "Realizability chooses a natural graph order, a matrix on Fin n and a source in Fin n. The adjacency rules cover every ordered pair.",
+      "scope_and_credit": "The adjacency and connectivity conventions are Song’s Section 1 and Section 2 conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the identity walk gives transfer from every source to itself. The same predicate covers negative real times.",
+      "clause": "walk-and-transfer",
+      "conclusion": "If the entry at the destination has modulus one, all other entries of the source column vanish. Its destination coefficient is the unit phase.",
+      "definitions": "The matrix exponential is exp of minus the imaginary unit times time times H. The transfer entry has row b and column a.",
+      "dependencies": "The exponential and the complex norm implement the walk and modulus test stated in Section 2.",
+      "hypotheses": "Hermiticity of the witness matrix gives a unitary walk, so its source column has Euclidean norm one.",
+      "nonvacuity": "The identity walk witnesses a return at time zero, and the paper’s admissible examples give nontrivial transfers.",
+      "quantifiers": "The walk is defined for any real time and the transfer predicate accepts each ordered pair of source and destination vertices.",
+      "scope_and_credit": "Song uses the same sign convention in the exponential and the same orientation of the transfer entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source belongs to its own class by time zero. Classes of size one are included for periodic nonstationary sources.",
+      "clause": "complete-class",
+      "conclusion": "The set builder includes the normalized residues for every reached destination of the complete class.",
+      "definitions": "A destination belongs to the complete class exactly when the chosen source transfers to it at some real time.",
+      "dependencies": "Section 2 and Lemma 2.2 identify transfers from a fixed source modulo its minimum vertex period.",
+      "hypotheses": "Each destination is tested with the fixed witness matrix and fixed source, using the same modulus predicate as Section 2.",
+      "nonvacuity": "The transferred basis vector at time zero always exists and supplies the required normalized zero residue.",
+      "quantifiers": "The set builder ranges over all real transfer times and all destinations in the entire finite vertex set.",
+      "scope_and_credit": "Completeness is Song’s complete PST class, with the entire vertex set available as destinations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Support of size one gives an evolution confined to the source line and fails the nonstationarity condition.",
+      "clause": "nonstationary-source",
+      "conclusion": "Membership in songQ1EigenvalueSupport and the explicit inequality of eigenvalues express support cardinality at least two.",
+      "definitions": "An eigenspace vector pairs nontrivially with the source basis vector exactly when its source coordinate is nonzero. Such a vector exists exactly when the orthogonal projection of the source basis vector onto the eigenspace is nonzero.",
+      "dependencies": "Finite Hermitian spectral theory supplies orthogonal eigenspaces and makes the existential coordinate test equivalent to the projection test.",
+      "hypotheses": "The projection characterization uses a finite complex Hermitian matrix and the ordinary coordinate basis indexed by the witness vertices.",
+      "nonvacuity": "In Section 5.3 the rational orbit construction is nonstationary even when the selected set consists only of the initial vertex.",
+      "quantifiers": "The witness source must have two distinct real eigenvalues with nonzero contribution in its spectral support.",
+      "scope_and_credit": "Song defines nonstationarity through the source support in Section 2 and uses it for all realizations here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero is excluded from the positive return set. Any complex return phase of unit modulus is allowed.",
+      "clause": "minimum-period",
+      "conclusion": "The divisor in the normalized time set is precisely the least positive vertex period of Lemma 2.2.",
+      "definitions": "The return predicate is transfer from the source to itself up to a phase, by the unitary modulus criterion.",
+      "dependencies": "Section 2 describes the returns as the integer multiples of T when the source is nonstationary and periodic.",
+      "hypotheses": "Membership in the least-element set imposes positivity and an actual return, thereby also imposing periodicity.",
+      "nonvacuity": "Section 5.3 gives a minimum period after rescaling and the oriented construction provides return phase positive one.",
+      "quantifiers": "The witness specifies a real T that belongs to the positive return set and is at most every time in that set.",
+      "scope_and_credit": "The minimum period is for the source vertex, as in Song’s Question 1. Global periodicity belongs to Question 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source returns contribute zero. The minimum period also makes the residue independent of which transfer time is chosen for a given destination.",
+      "clause": "exact-normalized-set",
+      "conclusion": "Realizability requires equality of the input with the set builder, covering every specified residue and excluding extras.",
+      "definitions": "Coercing t divided by T to AddCircle of period one gives its class modulo the integers.",
+      "dependencies": "Lemma 2.2 with the starting vertex as the first argument gives exactly the same set of residues as the Lean set builder.",
+      "hypotheses": "The graph is connected and finite, and the source has a strictly positive minimum vertex period T.",
+      "nonvacuity": "A source-only class produces the singleton containing zero, which the paper explicitly includes and realizes.",
+      "quantifiers": "A residue belongs to the normalized set exactly when there exist a real time and a destination giving that residue by transfer.",
+      "scope_and_credit": "Exactness is part of Song’s original question and is preserved by the selected-target construction in Section 5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal residues give cosine one. Negative representatives and integer shifts give the same cosine as the corresponding normalized residues.",
+      "clause": "classification-necessity",
+      "conclusion": "In Section 5.3, Lemma 3.2 puts all normalized unit-circle points in one imaginary quadratic field. Real parts of their pairwise ratios are rational.",
+      "definitions": "The pairwise cosine is unchanged by integer shifts of either representative. Rationality is expressed as equality to the real cast of a rational.",
+      "dependencies": "Song proves the implication from Theorem 1.1(i) through (iii) to (iv), using the common field and its closure under conjugation.",
+      "hypotheses": "Assume a finite input containing zero and an exact connected mixed-graph realization with a nonstationary periodic source.",
+      "nonvacuity": "The necessity direction applies to all realizations, including the singleton and the explicit six-point example.",
+      "quantifiers": "For a realizable input, any two real representatives of members may be chosen, with a rational witness allowed to depend on the pair.",
+      "scope_and_credit": "The mixed-graph necessity direction is proved by Xingkun Song in the same version as the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction handles the singleton and chooses return phase positive one, which is permitted by the general return definition.",
+      "clause": "classification-sufficiency",
+      "conclusion": "Section 5.3 constructs a connected unweighted oriented witness. Theorem 4.2 keeps exactly the selected destinations and scales all transfer and return times by the same factor.",
+      "definitions": "The right side is the rational cosine test for every pair. The left side requires an exact normalized time set.",
+      "dependencies": "Song proves the implication from (iv) through (iii) and (ii) to (i), using Lemmas 5.1, 5.4 and 5.5 and Theorem 4.2.",
+      "hypotheses": "The paper’s field construction uses the point at zero and the rational cosine test, together with input finiteness.",
+      "nonvacuity": "The orbit construction supplies a nonstationary source and bounds every unselected destination amplitude in modulus by one half.",
+      "quantifiers": "For each admissible finite input, sufficiency provides one connected mixed graph, one source and its minimum vertex period.",
+      "scope_and_credit": "Xingkun Song proves sufficiency in Theorem 1.1 of version 1. Regularity and Cayley structure are separate questions in Section 8.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4d81bb1a1db23760877a0e5a77254f22b2d65a7352d16a89187e4936af37d0e3",
+  "repository": "lean4human/L4H-20261210-163427-C0D9-SongQuestion1CompleteNormalizedTransferTimeSets",
+  "reviewer_operation": "site-review-wG6Iot5gzg688sx-KU9dZWRguTNmqZGoWv5BftAW0Xw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and target cover every part of Question 1 as answered by Theorem 1.1(i) and (iv). The input is universally quantified over finite subsets containing zero. A realization must be connected, simple and unweighted, use a nonstationary periodic source, and supply its entire set of real transfer-time residues normalized by the least positive return. The rational cosine condition is tested for every pair of residues through arbitrary real representatives. Section 5.3 proves both directions, with exact target selection established by Theorem 4.2. Song is credited for the original question and the written classification.",
+  "source_digest": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421",
+  "target_id": "proposition"
+}

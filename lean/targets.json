@@ -24,6 +24,30 @@
           "value": "该分类把完整转移时间集合的可实现性化为逐对余弦的有理性判据，也适用于含无理剩余类的集合。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero occurs from the source return, and distinct real times may represent the same residue. The zero-only set is allowed for a nonstationary periodic source. Diagonal pairs have cosine one.",
+        "correspondence": {
+          "conclusion": "Theorem 1.1(i) and (iv) give the two sides of the equivalence. The cosine of twice pi times each difference is rational.",
+          "correspondence": "AddCircle of period one models the real circle. Real representatives give a well-defined cosine because integer changes in either representative shift the argument by an integer multiple of twice pi.",
+          "definitions": "Sections 1 and 2 fix the graph conventions, the Hermitian walk, all real transfers from the source, two distinct eigenvalues in its support, and the least positive coordinate-line return.",
+          "hypotheses": "The target takes any finite set of residues containing zero and asks for a finite simple unweighted connected mixed graph with a nonstationary periodic source.",
+          "reviewer": "site-review-wG6Iot5gzg688sx-KU9dZWRguTNmqZGoWv5BftAW0Xw",
+          "scope": "The result covers connected mixed graphs and arbitrary unit return phases. The oriented phase-positive construction is a sufficient witness within that graph class.",
+          "source_statement": "Question 1 in Section 1 asks exactly which finite subsets of the real circle containing zero are complete normalized transfer-time sets at nonstationary periodic vertices of connected mixed graphs."
+        },
+        "dependencies": "Theorem 1.1 uses Lemma 3.2 for necessity, Section 5.3 for the field equivalence and orbit construction, and Theorem 4.2 for exact target selection. Lean uses Mathlib for the circle, matrices, graph connectivity and the matrix exponential.",
+        "domains": "The witness graph has vertex type Fin n, a complex Hermitian adjacency matrix, real walk times and real eigenvalues. The input is a set of residues, and each cosine is compared to a rational number cast to the reals.",
+        "evidence": {
+          "audit_sha256": "8893362b78d40ca921c6dca0aae278408b28dd20c552f3869c89ebccfc656ed0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4d81bb1a1db23760877a0e5a77254f22b2d65a7352d16a89187e4936af37d0e3"
+        },
+        "nonvacuity": "The paper’s construction allows a single prescribed point and supplies connected nonstationary oriented witnesses for admissible nontrivial inputs. For example the order-six grid satisfies the rational cosine condition and is realized in Corollary 7.2.",
+        "preparer": "site-publication-0529cb9ea1755d116de2c94632a796ab93e6a450",
+        "reviewer": "site-review-wG6Iot5gzg688sx-KU9dZWRguTNmqZGoWv5BftAW0Xw",
+        "source_sha256": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421",
+        "target_digest": "dd58dcd83884f1e96f2733f9acf376c3e6e9defc370920228e4226389b19e49c"
+      },
       "source": {
         "authors": [
           "Xingkun Song"
@@ -34,7 +58,7 @@
         "revision": "0529cb9ea1755d116de2c94632a796ab93e6a450",
         "sha256": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dd58dcd83884f1e96f2733f9acf376c3e6e9defc370920228e4226389b19e49c"
     }
   }
