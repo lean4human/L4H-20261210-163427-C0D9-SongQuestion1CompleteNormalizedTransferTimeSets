@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Which finite sets $\\Lambda\\subseteq\\mathbb{R}/\\mathbb{Z}$ containing zero occur as the complete normalized transfer-time sets at nonstationary periodic vertices of connected mixed graphs?",
+      "id": "input-domain",
+      "lean_fragment": "∀ Λ : Set songQ1TimeCircle, Λ.Finite → 0 ∈ Λ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The graph with vertex set $V$ is finite, simple and unweighted, with connectivity taken in its underlying undirected graph. Its Hermitian adjacency matrix $H$ has zero diagonal. An undirected edge $ab$ gives $H_{a,b}=H_{b,a}=1$, an arc from $a$ to $b$ gives $H_{a,b}=\\mathrm{i}$ and $H_{b,a}=-\\mathrm{i}$, and a missing connection gives zero entries.",
+      "id": "mixed-graph",
+      "lean_fragment": "H.IsHermitian ∧\n    (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The walk is $U_H(t)=\\exp(-\\mathrm{i}tH)$. Perfect state transfer from $a$ to $b$ at a real time $t$ means $U_H(t)\\mathbf{e}_a=\\gamma\\mathbf{e}_b$ for a complex phase $\\gamma$ with $|\\gamma|=1$, or equivalently $|U_H(t)_{b,a}|=1$.",
+      "id": "walk-and-transfer",
+      "lean_fragment": "‖songQ1Walk H t b a‖ = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complete class consists of all destinations $b$ to which $a$ has perfect state transfer at some real time, including $a$.",
+      "id": "complete-class",
+      "lean_fragment": "∃ t : ℝ, (∃ b : Fin n, songQ1Transfers H t a b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonstationary source $a$ has at least two eigenvalues whose eigenspace projections of $\\mathbf{e}_a$ are nonzero.",
+      "id": "nonstationary-source",
+      "lean_fragment": "(∃ θ ∈ songQ1EigenvalueSupport H a, ∃ η ∈ songQ1EigenvalueSupport H a, θ ≠ η)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At a periodic source, let $T$ be the least positive time for transfer from $a$ to itself, allowing any unit phase.",
+      "id": "minimum-period",
+      "lean_fragment": "IsLeast {t : ℝ | 0 < t ∧ songQ1Transfers H t a a} T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The complete normalized transfer-time set is\n$$\\bigl\\{t/T+\\mathbb{Z}\\mid t\\in\\mathbb{R},\\ \\exists b\\in V,\\ |U_H(t)_{b,a}|=1\\bigr\\}.$$\nThis includes singleton classes at nonstationary periodic sources.",
+      "id": "exact-normalized-set",
+      "lean_fragment": "{r | ∃ t : ℝ, (∃ b : Fin n, songQ1Transfers H t a b) ∧ ((t / T : ℝ) : songQ1TimeCircle) = r}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Theorem 1.1 gives the classification. Such a set occurs if and only if\n$$\\cos\\bigl(2\\pi(x-y)\\bigr)\\in\\mathbb{Q}\\qquad\\text{for all }x,y\\in\\Lambda,$$\nwhere the cosine is evaluated using real representatives of $x$ and $y$.",
+      "id": "classification-necessity",
+      "lean_fragment": "(songQ1Realizable Λ ↔\n      ∀ x y : ℝ, (x : songQ1TimeCircle) ∈ Λ →\n        (y : songQ1TimeCircle) ∈ Λ →\n        ∃ q : ℚ, Real.cos (2 * Real.pi * (x - y)) = (q : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Such a set occurs if and only if\n$$\\cos\\bigl(2\\pi(x-y)\\bigr)\\in\\mathbb{Q}\\qquad\\text{for all }x,y\\in\\Lambda,$$\nwhere the cosine is evaluated using real representatives of $x$ and $y$.",
+      "id": "classification-sufficiency",
+      "lean_fragment": "(songQ1Realizable Λ ↔\n      ∀ x y : ℝ, (x : songQ1TimeCircle) ∈ Λ →\n        (y : songQ1TimeCircle) ∈ Λ →\n        ∃ q : ℚ, Real.cos (2 * Real.pi * (x - y)) = (q : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0529cb9ea1755d116de2c94632a796ab93e6a450",
+  "reading": {
+    "en": {
+      "contribution": "The proposition formalizes Song’s classification as an equivalence between exact realization in a connected mixed graph and a rational cosine for each pair of normalized transfer times.",
+      "credit": "Xingkun Song posed Question 1 and proved its classification in Theorem 1.1, with both directions established in Section 5.3 of arXiv:2610.08333v1.",
+      "motivation": "A complete perfect state transfer class records every destination reachable from one vertex. Dividing transfer times by the minimum vertex period allows the resulting time sets to be compared across graphs.",
+      "statement": "Which finite sets $\\Lambda\\subseteq\\mathbb{R}/\\mathbb{Z}$ containing zero occur as the complete normalized transfer-time sets at nonstationary periodic vertices of connected mixed graphs?\n\nTheorem 1.1 gives the classification. Such a set occurs if and only if\n$$\\cos\\bigl(2\\pi(x-y)\\bigr)\\in\\mathbb{Q}\\qquad\\text{for all }x,y\\in\\Lambda,$$\nwhere the cosine is evaluated using real representatives of $x$ and $y$.",
+      "title": "Classification of complete normalized transfer-time sets in connected mixed graphs (Song’s Question 1)"
+    },
+    "zh": {
+      "contribution": "该命题把 Song 的分类写成双向等价，将完整时间集合的精确实现对应到任意两点时间差的余弦有理性。",
+      "credit": "Xingkun Song 在 arXiv:2610.08333v1 提出问题 1，并在定理 1.1 和第 5.3 节给出完整分类及双向证明。",
+      "motivation": "完整完美态转移类包含从同一源点可达的全部顶点。用最小顶点周期归一化转移时间，就能比较不同混合图中的时间集合。",
+      "statement": "哪些包含零的有限集合 $\\Lambda\\subseteq\\mathbb{R}/\\mathbb{Z}$ 能在连通混合图的非平稳周期顶点处实现为完整归一化转移时间集合？\n\n定理 1.1 给出分类。这样的集合能够实现，当且仅当\n$$\\cos\\bigl(2\\pi(x-y)\\bigr)\\in\\mathbb{Q}\\qquad(x,y\\in\\Lambda),$$\n其中余弦按 $x$ 和 $y$ 的任意实数代表元计算。",
+      "title": "连通混合图的完整归一化转移时间集合分类（Song 问题 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-163427-C0D9-SongQuestion1CompleteNormalizedTransferTimeSets",
+  "review_scope": {
+    "boundary_cases": "Zero occurs from the source return, and distinct real times may represent the same residue. The zero-only set is allowed for a nonstationary periodic source. Diagonal pairs have cosine one.",
+    "correspondence": {
+      "conclusion": "Theorem 1.1(i) and (iv) give the two sides of the equivalence. The cosine of twice pi times each difference is rational.",
+      "correspondence": "AddCircle of period one models the real circle. Real representatives give a well-defined cosine because integer changes in either representative shift the argument by an integer multiple of twice pi.",
+      "definitions": "Sections 1 and 2 fix the graph conventions, the Hermitian walk, all real transfers from the source, two distinct eigenvalues in its support, and the least positive coordinate-line return.",
+      "hypotheses": "The target takes any finite set of residues containing zero and asks for a finite simple unweighted connected mixed graph with a nonstationary periodic source.",
+      "reviewer": "site-review-wG6Iot5gzg688sx-KU9dZWRguTNmqZGoWv5BftAW0Xw",
+      "scope": "The result covers connected mixed graphs and arbitrary unit return phases. The oriented phase-positive construction is a sufficient witness within that graph class.",
+      "source_statement": "Question 1 in Section 1 asks exactly which finite subsets of the real circle containing zero are complete normalized transfer-time sets at nonstationary periodic vertices of connected mixed graphs."
+    },
+    "dependencies": "Theorem 1.1 uses Lemma 3.2 for necessity, Section 5.3 for the field equivalence and orbit construction, and Theorem 4.2 for exact target selection. Lean uses Mathlib for the circle, matrices, graph connectivity and the matrix exponential.",
+    "domains": "The witness graph has vertex type Fin n, a complex Hermitian adjacency matrix, real walk times and real eigenvalues. The input is a set of residues, and each cosine is compared to a rational number cast to the reals.",
+    "nonvacuity": "The paper’s construction allows a single prescribed point and supplies connected nonstationary oriented witnesses for admissible nontrivial inputs. For example the order-six grid satisfies the rational cosine condition and is realized in Corollary 7.2.",
+    "preparer": "site-publication-0529cb9ea1755d116de2c94632a796ab93e6a450",
+    "reviewer": "site-review-wG6Iot5gzg688sx-KU9dZWRguTNmqZGoWv5BftAW0Xw",
+    "source_sha256": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421",
+    "target_digest": "dd58dcd83884f1e96f2733f9acf376c3e6e9defc370920228e4226389b19e49c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingkun Song"
+    ],
+    "locator": "§1, Question 1. Theorem 1.1 (i)–(iv) answers it, with proof in §5.3. See §2 and Lemma 2.2 for the normalization.",
+    "path": "README.md",
+    "prior_credit": "Xingkun Song posed Question 1 and proved the complete classification in Theorem 1.1. In §5.3, Lemma 3.2 gives the arithmetic necessity through (iii). The construction and Theorem 4.2 give connected unweighted oriented realizations with return phase $+1$. The amplitude bound excludes every unselected destination and the common time scaling preserves all normalized residues.",
+    "revision": "0529cb9ea1755d116de2c94632a796ab93e6a450",
+    "sha256": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421"
+  },
+  "source_digest": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421",
+  "sources": {
+    "README.md": {
+      "sha256": "5481b1241c33a6c20b172c9c7733028691306287090c472c9efdda40ed6de421"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped Matrix.Norms.L2Operator\n\n\n/-- Normalized transfer times are real numbers modulo the integers. -/\nabbrev songQ1TimeCircle := AddCircle (1 : ℝ)\n\n/-- Hermitian adjacency of a finite simple unweighted mixed graph.\nAn arc from a to b gives H a b = i and an undirected edge gives H a b = 1. -/\ndef songQ1IsMixedAdjacency {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  H.IsHermitian ∧\n    (∀ a, H a a = 0) ∧\n    ∀ a b, H a b = 0 ∨ H a b = 1 ∨ H a b = Complex.I ∨ H a b = -Complex.I\n\n/-- The underlying undirected graph records every arc and every undirected edge. -/\ndef songQ1UnderlyingGraph {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ)\n    (diagonalZero : ∀ a, H a a = 0) : SimpleGraph (Fin n) where\n  Adj a b := H a b ≠ 0 ∨ H b a ≠ 0\n  symm := ⟨fun _ _ h => h.symm⟩\n  loopless := ⟨by\n    intro a ha\n    exact ha.elim (fun h => h (diagonalZero a)) (fun h => h (diagonalZero a))⟩\n\n/-- An eigenspace contributes to the support at a when some eigenvector in it has\nnonzero a-coordinate, equivalently when the projection of e_a onto it is nonzero. -/\ndef songQ1EigenvalueSupport {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (a : Fin n) : Set ℝ :=\n  {θ | ∃ w : Fin n → ℂ, H *ᵥ w = (θ : ℂ) • w ∧ w a ≠ 0}\n\n/-- The adjacency quantum walk is exp(-itH). -/\nnoncomputable def songQ1Walk {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (t : ℝ) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  NormedSpace.exp (t • ((-Complex.I) • H))\n\n/-- For the unitary walk, the entry in row b and column a has modulus one\nexactly when the songQ1Walk songQ1Transfers the source basis vector to b up to unit phase. -/\ndef songQ1Transfers {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (t : ℝ) (a b : Fin n) : Prop :=\n  ‖songQ1Walk H t b a‖ = 1\n\n/-- The residues of all real transfers from the chosen source, including its returns. -/\ndef songQ1NormalizedTimes {n : ℕ} (H : Matrix (Fin n) (Fin n) ℂ) (a : Fin n)\n    (T : ℝ) : Set songQ1TimeCircle :=\n  {r | ∃ t : ℝ, (∃ b : Fin n, songQ1Transfers H t a b) ∧ ((t / T : ℝ) : songQ1TimeCircle) = r}\n\n/-- A realization has a nonstationary periodic source and uses its least positive\ncoordinate-line return as the normalization period. -/\ndef songQ1Realizable (Λ : Set songQ1TimeCircle) : Prop :=\n  ∃ (n : ℕ) (H : Matrix (Fin n) (Fin n) ℂ) (hH : songQ1IsMixedAdjacency H)\n      (a : Fin n) (T : ℝ),\n    (songQ1UnderlyingGraph H hH.2.1).Connected ∧\n    (∃ θ ∈ songQ1EigenvalueSupport H a, ∃ η ∈ songQ1EigenvalueSupport H a, θ ≠ η) ∧\n    IsLeast {t : ℝ | 0 < t ∧ songQ1Transfers H t a a} T ∧\n    Λ = songQ1NormalizedTimes H a T\n\n\n/-- Song Question 1, answered by Theorem 1.1 (i) ↔ (iv).\nThe cosine test is evaluated on real representatives of the residues. -/\ndef wishpool_target_prop : Prop :=\n  ∀ Λ : Set songQ1TimeCircle, Λ.Finite → 0 ∈ Λ →\n    (songQ1Realizable Λ ↔\n      ∀ x y : ℝ, (x : songQ1TimeCircle) ∈ Λ →\n        (y : songQ1TimeCircle) ∈ Λ →\n        ∃ q : ℚ, Real.cos (2 * Real.pi * (x - y)) = (q : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "dd58dcd83884f1e96f2733f9acf376c3e6e9defc370920228e4226389b19e49c"
+  },
+  "target_id": "proposition"
+}
